@@ -35,12 +35,19 @@ function player.new(config)
 
         self.img.ImageRectOffset = Vector2.new(x, y)
         self.img.ImageRectSize = Vector2.new(self.frameWidth, self.frameHeight)
+
+        print("[GIF PLAYER] Showing frame:", frame + 1, "/", self.totalFrames)
     end
 
     -- PLAY
     function self:play()
-        if self.playing then return end
+        if self.playing then
+            print("[GIF PLAYER] Already playing!")
+            return
+        end
+
         self.playing = true
+        print("[GIF PLAYER] Started playing!")
 
         task.spawn(function()
             while self.playing do
@@ -51,8 +58,10 @@ function player.new(config)
                 if self.currentFrame >= self.totalFrames then
                     if self.looped then
                         self.currentFrame = 0
+                        print("[GIF PLAYER] Looping back to start")
                     else
                         self.playing = false
+                        print("[GIF PLAYER] Stopped at last frame")
                         break
                     end
                 end
@@ -64,13 +73,19 @@ function player.new(config)
 
     -- STOP
     function self:stop()
+        if not self.playing then
+            print("[GIF PLAYER] Already stopped!")
+            return
+        end
         self.playing = false
+        print("[GIF PLAYER] Playback stopped")
     end
 
     -- RESET
     function self:reset()
         self.currentFrame = 0
         self:updateFrame()
+        print("[GIF PLAYER] Reset to first frame")
     end
 
     return self
